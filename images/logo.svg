@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1628"/>
+      <stop offset="100%" stop-color="#0d1f3c"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <!-- Outer ring -->
+  <circle cx="50" cy="50" r="47" fill="url(#g2)" stroke="url(#g1)" stroke-width="1.5" opacity="0.9"/>
+  <!-- Inner ring highlight -->
+  <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <!-- Car body -->
+  <rect x="18" y="54" width="64" height="14" rx="3" fill="url(#g1)" opacity="0.9"/>
+  <!-- Cabin -->
+  <rect x="27" y="40" width="44" height="16" rx="4" fill="url(#g1)" opacity="0.85"/>
+  <!-- Windshield -->
+  <rect x="31" y="42" width="16" height="11" rx="2" fill="rgba(100,181,246,0.6)"/>
+  <!-- Rear window -->
+  <rect x="52" y="42" width="14" height="11" rx="2" fill="rgba(100,181,246,0.6)"/>
+  <!-- Wheels -->
+  <circle cx="30" cy="68" r="7" fill="#111827" stroke="#818cf8" stroke-width="1.5"/>
+  <circle cx="30" cy="68" r="3.5" fill="#818cf8" opacity="0.7"/>
+  <circle cx="70" cy="68" r="7" fill="#111827" stroke="#22d3ee" stroke-width="1.5"/>
+  <circle cx="70" cy="68" r="3.5" fill="#22d3ee" opacity="0.7"/>
+  <!-- Headlight -->
+  <rect x="17" y="55" width="7" height="4" rx="1" fill="#22d3ee" opacity="0.9" filter="url(#glow)"/>
+  <!-- Taillight -->
+  <rect x="76" y="55" width="6" height="4" rx="1" fill="#fb7185" opacity="0.9"/>
+  <!-- Speed lines -->
+  <line x1="5" y1="50" x2="15" y2="50" stroke="#22d3ee" stroke-width="1.5" opacity="0.5"/>
+  <line x1="5" y1="55" x2="13" y2="55" stroke="#818cf8" stroke-width="1" opacity="0.4"/>
+  <line x1="5" y1="45" x2="12" y2="45" stroke="#34d399" stroke-width="1" opacity="0.3"/>
+  <!-- Top glow arc -->
+  <path d="M 25 50 Q 50 20 75 50" stroke="url(#g1)" stroke-width="0.8" fill="none" opacity="0.3"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+  </defs>
+  <!-- Fist body -->
+  <rect x="18" y="30" width="44" height="36" rx="8" fill="url(#hg)" opacity="0.85"/>
+  <!-- Thumb -->
+  <rect x="13" y="34" width="10" height="14" rx="5" fill="url(#hg)" opacity="0.9"/>
+  <!-- Knuckle ridges -->
+  <rect x="20" y="30" width="9" height="5" rx="2.5" fill="url(#hg)" opacity="0.75"/>
+  <rect x="31" y="28" width="9" height="5" rx="2.5" fill="url(#hg)" opacity="0.75"/>
+  <rect x="42" y="30" width="9" height="5" rx="2.5" fill="url(#hg)" opacity="0.75"/>
+  <!-- Finger fold lines -->
+  <path d="M18 46 Q40 43 62 46" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none"/>
+  <path d="M18 52 Q40 49 62 52" stroke="rgba(255,255,255,0.15)" stroke-width="1" fill="none"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <!-- Palm base -->
+  <rect x="18" y="45" width="42" height="23" rx="6" fill="url(#hg)" opacity="0.85"/>
+  <!-- Thumb tucked -->
+  <rect x="12" y="52" width="10" height="8" rx="4" fill="url(#hg)" opacity="0.6"/>
+  <!-- Index finger -->
+  <rect x="20" y="16" width="9" height="31" rx="4.5" fill="url(#hg)" opacity="0.9"/>
+  <!-- Middle finger -->
+  <rect x="31" y="14" width="9" height="33" rx="4.5" fill="url(#hg)" opacity="0.9"/>
+  <!-- Ring finger -->
+  <rect x="42" y="17" width="9" height="30" rx="4.5" fill="url(#hg)" opacity="0.9"/>
+  <!-- Pinky (folded) -->
+  <rect x="53" y="40" width="7" height="7" rx="3.5" fill="url(#hg)" opacity="0.5"/>
+  <!-- Lines between fingers -->
+  <line x1="30" y1="28" x2="30" y2="45" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+  <line x1="41" y1="26" x2="41" y2="45" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+</svg>

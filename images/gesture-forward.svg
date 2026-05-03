@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <!-- Palm -->
+  <rect x="22" y="42" width="36" height="26" rx="6" fill="url(#hg)" opacity="0.85"/>
+  <!-- Thumb -->
+  <rect x="13" y="46" width="12" height="8" rx="4" fill="url(#hg)" opacity="0.85"/>
+  <!-- Index -->
+  <rect x="22" y="18" width="8" height="26" rx="4" fill="url(#hg)" opacity="0.9"/>
+  <!-- Middle -->
+  <rect x="32" y="14" width="8" height="30" rx="4" fill="url(#hg)" opacity="0.9"/>
+  <!-- Ring -->
+  <rect x="42" y="18" width="8" height="26" rx="4" fill="url(#hg)" opacity="0.9"/>
+  <!-- Pinky -->
+  <rect x="52" y="22" width="7" height="22" rx="3.5" fill="url(#hg)" opacity="0.85"/>
+  <!-- Knuckle lines -->
+  <line x1="24" y1="44" x2="56" y2="44" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+</svg>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🚗 GestureAI Car Controller</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── ANIMATED WAVE BACKGROUND ── -->
+  <canvas id="waveCanvas" class="wave-bg"></canvas>
+
+  <!-- ── FLOATING PARTICLES ── -->
+  <div class="particles" id="particles"></div>
+
+  <!-- ══════════════════════════════════════════
+       APP CONTAINER
+  ══════════════════════════════════════════ -->
+  <div class="app-container">
+
+    <!-- ── HEADER ── -->
+    <header class="glass-panel header-panel">
+      <div class="brand">
+        <img src="images/logo.svg" alt="GestureAI Logo" class="brand-logo" />
+        <div class="brand-text">
+          <h1 class="brand-title">GestureAI <span class="gradient-text">Car</span> Controller</h1>
+          <p class="brand-sub">Hand Gesture → 3D Car Simulation · No Hardware Required</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="connection-badge glass-badge">
+          <span class="status-dot" id="systemDot"></span>
+          <span id="systemStatus">READY</span>
+        </div>
+        <button class="glass-btn icon-btn" id="themeToggle" title="Toggle Theme">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── MAIN GRID ── -->
+    <main class="content-grid">
+
+      <!-- ┌─────────────────────┐ -->
+      <!-- │   CAMERA FEED       │ -->
+      <!-- └─────────────────────┘ -->
+      <section class="glass-panel camera-panel">
+        <div class="panel-title">
+          <span class="title-icon">📷</span>
+          <span>Hand Detection</span>
+          <div class="status-pill" id="camPill">OFFLINE</div>
+        </div>
+
+        <div class="camera-wrapper">
+          <video id="videoInput" playsinline autoplay muted></video>
+          <canvas id="gestureCanvas"></canvas>
+          <!-- Gesture overlay label -->
+          <div class="gesture-label glass-badge" id="gestureLabel">
+            <span class="label-emoji" id="labelEmoji">🤚</span>
+            <span id="labelText">NO HAND</span>
+          </div>
+          <!-- Confidence bar -->
+          <div class="confidence-bar-wrap">
+            <span class="conf-label">Confidence</span>
+            <div class="confidence-track">
+              <div class="confidence-fill" id="confFill"></div>
+            </div>
+            <span class="conf-pct" id="confPct">0%</span>
+          </div>
+        </div>
+
+        <button class="glass-btn primary-btn" id="startCameraBtn">
+          <span class="btn-icon">▶</span> Start Camera
+        </button>
+        <p class="cam-note">Requires camera permission &amp; HTTPS / localhost</p>
+      </section>
+
+      <!-- ┌─────────────────────┐ -->
+      <!-- │   3D CAR VIEWER     │ -->
+      <!-- └─────────────────────┘ -->
+      <section class="glass-panel car-panel">
+        <div class="panel-title">
+          <span class="title-icon">🚗</span>
+          <span>3D Car Model</span>
+          <div class="fps-badge" id="fpsBadge">60 FPS</div>
+        </div>
+
+        <!-- Three.js mounts here -->
+        <div id="carViewer"></div>
+
+        <!-- Direction HUD overlay -->
+        <div class="direction-hud">
+          <div class="hud-compass">
+            <div class="compass-ring"></div>
+            <div class="compass-arrow" id="compassArrow">↑</div>
+          </div>
+          <div class="hud-info">
+            <div class="hud-direction" id="hudDirection">STANDBY</div>
+            <div class="hud-speed" id="hudSpeed">0 km/h</div>
+          </div>
+          <div class="hud-indicators">
+            <div class="turn-ind left-ind" id="leftInd">◄</div>
+            <div class="turn-ind right-ind" id="rightInd">►</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ┌─────────────────────┐ -->
+      <!-- │   GESTURE GUIDE     │ -->
+      <!-- └─────────────────────┘ -->
+      <section class="glass-panel guide-panel">
+        <div class="panel-title">
+          <span class="title-icon">✋</span>
+          <span>Gesture Commands</span>
+        </div>
+
+        <div class="gesture-grid">
+          <div class="gesture-card" data-cmd="FORWARD">
+            <div class="gc-img-wrap">
+              <img src="images/gesture-forward.svg" alt="Forward gesture" />
+            </div>
+            <div class="gc-label">Open Hand</div>
+            <div class="gc-cmd forward">▲ FORWARD</div>
+          </div>
+          <div class="gesture-card" data-cmd="BACKWARD">
+            <div class="gc-img-wrap">
+              <img src="images/gesture-backward.svg" alt="Backward gesture" />
+            </div>
+            <div class="gc-label">Closed Fist</div>
+            <div class="gc-cmd backward">▼ BACKWARD</div>
+          </div>
+          <div class="gesture-card" data-cmd="LEFT">
+            <div class="gc-img-wrap">
+              <img src="images/gesture-left.svg" alt="Left gesture" />
+            </div>
+            <div class="gc-label">2 Fingers</div>
+            <div class="gc-cmd go-left">◄ LEFT</div>
+          </div>
+          <div class="gesture-card" data-cmd="RIGHT">
+            <div class="gc-img-wrap">
+              <img src="images/gesture-right.svg" alt="Right gesture" />
+            </div>
+            <div class="gc-label">3 Fingers</div>
+            <div class="gc-cmd go-right">► RIGHT</div>
+          </div>
+          <div class="gesture-card" data-cmd="STOP">
+            <div class="gc-img-wrap">
+              <img src="images/gesture-stop.svg" alt="Stop gesture" />
+            </div>
+            <div class="gc-label">Other</div>
+            <div class="gc-cmd stop">■ STOP</div>
+          </div>
+        </div>
+
+        <!-- Car image banner -->
+        <div class="car-banner">
+          <img src="images/car-banner.svg" alt="Car illustration" />
+        </div>
+      </section>
+
+      <!-- ┌─────────────────────┐ -->
+      <!-- │   STATS + LOG       │ -->
+      <!-- └─────────────────────┘ -->
+      <section class="glass-panel stats-panel">
+        <div class="panel-title">
+          <span class="title-icon">📊</span>
+          <span>Live Statistics</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🧭</div>
+            <div class="stat-body">
+              <div class="stat-label">Direction</div>
+              <div class="stat-value" id="sDirection">STANDBY</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-body">
+              <div class="stat-label">Speed</div>
+              <div class="stat-value" id="sSpeed">0 km/h</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-body">
+              <div class="stat-label">Confidence</div>
+              <div class="stat-value" id="sConf">0%</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✋</div>
+            <div class="stat-body">
+              <div class="stat-label">Gestures</div>
+              <div class="stat-value" id="sCount">0</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🕹️</div>
+            <div class="stat-body">
+              <div class="stat-label">Mode</div>
+              <div class="stat-value accent-text">SIMULATION</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📡</div>
+            <div class="stat-body">
+              <div class="stat-label">Hardware</div>
+              <div class="stat-value green-text">VIRTUAL</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Activity Log -->
+        <div class="activity-log">
+          <div class="log-header">
+            <span class="log-title">⚡ Activity Log</span>
+            <button class="glass-btn mini-btn" id="clearLog">Clear</button>
+          </div>
+          <div class="log-entries" id="logEntries">
+            <div class="log-entry info">[ System ] Initialized. Click "Start Camera" to begin.</div>
+          </div>
+        </div>
+      </section>
+
+    </main><!-- /content-grid -->
+
+    <!-- ── FOOTER ── -->
+    <footer class="glass-panel footer-panel">
+      <div class="footer-inner">
+        <img src="images/logo.svg" alt="logo" style="height:24px;opacity:.7" />
+        <span>GestureAI Car Controller</span>
+        <span class="sep">|</span>
+        <span>Hand Gesture → 3D Simulation</span>
+        <span class="sep">|</span>
+        <span>Three.js &amp; MediaPipe</span>
+        <span class="sep">|</span>
+        <span>No Hardware Required</span>
+      </div>
+    </footer>
+
+  </div><!-- /app-container -->
+
+  <!-- ══ SCRIPTS ══ -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="js/waves.js"></script>
+  <script src="js/car3d.js"></script>
+  <script src="js/gesture.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
